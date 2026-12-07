@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrewScore | Portfolio Coffee Rating Application</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            coffee: {
+              50: '#FAF6F0',
+              100: '#F4ECE1',
+              200: '#E7D7C1',
+              300: '#D5BDA0',
+              400: '#C19D7E',
+              500: '#A47854',
+              600: '#8A5D3B',
+              700: '#6F452A',
+              800: '#54311D',
+              900: '#3D2213',
+              950: '#27130A',
+            },
+            amberAccent: '#D97706',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .glass-effect {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(164, 120, 84, 0.3);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(164, 120, 84, 0.6);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+    .pulse-valid {
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-coffee-50 dark:bg-coffee-950 text-coffee-900 dark:text-coffee-100 font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-coffee-50/90 dark:bg-coffee-950/90 border-b border-coffee-200 dark:border-coffee-800 glass-effect transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-coffee-600 to-coffee-800 flex items-center justify-center text-white shadow-lg shadow-coffee-700/20">
+          <i data-lucide="coffee" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-2xl tracking-tight bg-gradient-to-r from-coffee-800 via-coffee-600 to-amber-700 dark:from-coffee-100 dark:via-coffee-300 dark:to-amber-400 bg-clip-text text-transparent">
+            BrewScore
+          </h1>
+          <p class="text-xs text-coffee-600 dark:text-coffee-400 font-medium">Portfolio Coffee Rating Engine</p>
+        </div>
+      </div>
+
+      <!-- Action Tools -->
+      <div class="flex items-center gap-3">
+        <!-- Audit Modal Launcher -->
+        <button id="openAuditBtn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-sm font-semibold transition-all">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+          <span class="hidden sm:inline">Portfolio Audit Inspector</span>
+          <span class="inline sm:hidden">Audit</span>
+          <span id="validationBadgeHeader" class="ml-1 px-1.5 py-0.5 text-xs font-bold bg-emerald-500 text-white rounded-md">100% Validated</span>
+        </button>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="themeToggle" class="p-2.5 rounded-xl border border-coffee-200 dark:border-coffee-800 bg-white dark:bg-coffee-900 text-coffee-700 dark:text-coffee-300 hover:bg-coffee-100 dark:hover:bg-coffee-800 transition-colors" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION & SUMMARY METRICS -->
+  <section class="relative bg-gradient-to-b from-coffee-100/70 to-transparent dark:from-coffee-900/40 dark:to-transparent border-b border-coffee-200/50 dark:border-coffee-800/40 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-coffee-200/60 dark:bg-coffee-800/60 text-coffee-800 dark:text-coffee-200 mb-3 border border-coffee-300 dark:border-coffee-700">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Task 3: Interactive Rating & Validation System
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-coffee-950 dark:text-white leading-tight">
+            Discover & Rate Artisan Brews
+          </h2>
+          <p class="mt-2 text-coffee-600 dark:text-coffee-300 max-w-2xl text-sm sm:text-base">
+            Vote on your favorite coffees, submit verified reviews, and explore real-time statistical ratings powered by robust portfolio input validation logic.
+          </p>
+        </div>
+
+        <!-- Quick Stats Overview -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0 bg-white dark:bg-coffee-900 p-4 rounded-2xl border border-coffee-200 dark:border-coffee-800 shadow-sm">
+          <div class="text-center px-2">
+            <span class="block text-2xl font-bold text-coffee-900 dark:text-white" id="statTotalCoffees">0</span>
+            <span class="text-xs text-coffee-500 dark:text-coffee-400">Coffee Varieties</span>
+          </div>
+          <div class="text-center px-2 border-x border-coffee-200 dark:border-coffee-800">
+            <span class="block text-2xl font-bold text-amber-600 dark:text-amber-400" id="statTotalVotes">0</span>
+            <span class="text-xs text-coffee-500 dark:text-coffee-400">Total Votes</span>
+          </div>
+          <div class="text-center px-2">
+            <span class="block text-2xl font-bold text-emerald-600 dark:text-emerald-400" id="statAvgRating">0.0</span>
+            <span class="text-xs text-coffee-500 dark:text-coffee-400">Overall Score</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION CONTENT -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+    <!-- CONTROLS: SEARCH, FILTERS & SORTING -->
+    <div class="bg-white dark:bg-coffee-900 rounded-2xl p-4 sm:p-5 mb-8 border border-coffee-200 dark:border-coffee-800 shadow-sm flex flex-col lg:flex-row gap-4 justify-between items-center">
+      
+      <!-- Search Input -->
+      <div class="relative w-full lg:w-96">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-coffee-400"></i>
+        <input type="text" id="searchInput" placeholder="Search coffee by name or origin..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-coffee-50/50 dark:bg-coffee-950/50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 dark:text-white placeholder-coffee-400">
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+        
+        <!-- Roast Level Filter Buttons -->
+        <div class="flex items-center bg-coffee-50 dark:bg-coffee-950 p-1 rounded-xl border border-coffee-200 dark:border-coffee-800 text-xs font-semibold overflow-x-auto max-w-full">
+          <button data-roast="all" class="roast-btn px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-coffee-800 text-coffee-900 dark:text-white shadow-sm">All Roasts</button>
+          <button data-roast="Light" class="roast-btn px-3 py-1.5 rounded-lg transition-all text-coffee-600 dark:text-coffee-400 hover:text-coffee-900 dark:hover:text-white">Light</button>
+          <button data-roast="Medium" class="roast-btn px-3 py-1.5 rounded-lg transition-all text-coffee-600 dark:text-coffee-400 hover:text-coffee-900 dark:hover:text-white">Medium</button>
+          <button data-roast="Dark" class="roast-btn px-3 py-1.5 rounded-lg transition-all text-coffee-600 dark:text-coffee-400 hover:text-coffee-900 dark:hover:text-white">Dark</button>
+        </div>
+
+        <!-- Sort Selector -->
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs font-medium text-coffee-500 dark:text-coffee-400 shrink-0">Sort By:</label>
+          <select id="sortSelect" class="px-3 py-2 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-coffee-50/50 dark:bg-coffee-950/50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 dark:text-white cursor-pointer">
+            <option value="highest">Highest Rated</option>
+            <option value="popular">Most Popular (Votes)</option>
+            <option value="alphabetical">Alphabetical Name</option>
+            <option value="reviews">Most Reviewed</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COFFEE GRID -->
+    <div id="coffeeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Dynamic Coffee Cards Rendered via JS -->
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-coffee-900 rounded-3xl border border-dashed border-coffee-300 dark:border-coffee-700">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-coffee-100 dark:bg-coffee-800 flex items-center justify-center text-coffee-500">
+        <i data-lucide="frown" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-bold text-coffee-900 dark:text-white">No coffees match your filter</h3>
+      <p class="text-sm text-coffee-500 dark:text-coffee-400 mt-1">Try resetting your search query or roast filters.</p>
+      <button id="resetFiltersBtn" class="mt-4 px-4 py-2 bg-coffee-800 dark:bg-coffee-700 text-white text-xs font-semibold rounded-xl hover:bg-coffee-700 transition-colors">
+        Reset All Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- RATING & REVIEW MODAL -->
+  <div id="ratingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-coffee-950/60 glass-effect">
+    <div class="bg-white dark:bg-coffee-900 w-full max-w-lg rounded-3xl border border-coffee-200 dark:border-coffee-800 shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+      
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-coffee-100 dark:border-coffee-800 flex items-center justify-between bg-coffee-50/50 dark:bg-coffee-950/40">
+        <div>
+          <span class="text-xs uppercase font-bold text-amber-600 dark:text-amber-400 tracking-wider">Submit Validated Review</span>
+          <h3 id="modalCoffeeTitle" class="text-xl font-serif font-bold text-coffee-900 dark:text-white">Coffee Name</h3>
+        </div>
+        <button id="closeModalBtn" class="p-2 text-coffee-400 hover:text-coffee-600 dark:hover:text-white rounded-xl hover:bg-coffee-100 dark:hover:bg-coffee-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Review Form -->
+      <form id="ratingForm" class="p-6 space-y-5" novalidate>
+        <input type="hidden" id="modalCoffeeId">
+
+        <!-- LIVE VALIDATION SUMMARY BADGE -->
+        <div id="validationSummary" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
+          <i data-lucide="shield-alert" id="validationSummaryIcon" class="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0"></i>
+          <div>
+            <h4 id="validationSummaryTitle" class="text-xs font-bold text-amber-800 dark:text-amber-300">Portfolio Check: Real-time Input Validation</h4>
+            <p id="validationSummaryText" class="text-xs text-amber-700 dark:text-amber-400 mt-0.5">Fill out all fields correctly to meet rating validation constraints.</p>
+          </div>
+        </div>
+
+        <!-- Reviewer Name Input -->
+        <div>
+          <label class="block text-xs font-semibold text-coffee-700 dark:text-coffee-300 mb-1.5" for="reviewerName">
+            Your Name / Reviewer ID <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="reviewerName" placeholder="e.g. Alex Morgan" class="w-full px-4 py-2.5 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-coffee-50/30 dark:bg-coffee-950/40 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 dark:text-white">
+          <p id="nameError" class="text-xs text-red-500 font-medium mt-1 hidden"></p>
+        </div>
+
+        <!-- Star Rating Input -->
+        <div>
+          <label class="block text-xs font-semibold text-coffee-700 dark:text-coffee-300 mb-1.5">
+            Star Rating (1 - 5 Stars) <span class="text-red-500">*</span>
+          </label>
+          <div class="flex items-center gap-2" id="starContainer">
+            <!-- 5 Interactive Stars -->
+            <button type="button" data-star="1" class="star-picker-btn text-coffee-300 hover:text-amber-400 p-1 transition-transform active:scale-125">
+              <i data-lucide="star" class="w-8 h-8 fill-current"></i>
+            </button>
+            <button type="button" data-star="2" class="star-picker-btn text-coffee-300 hover:text-amber-400 p-1 transition-transform active:scale-125">
+              <i data-lucide="star" class="w-8 h-8 fill-current"></i>
+            </button>
+            <button type="button" data-star="3" class="star-picker-btn text-coffee-300 hover:text-amber-400 p-1 transition-transform active:scale-125">
+              <i data-lucide="star" class="w-8 h-8 fill-current"></i>
+            </button>
+            <button type="button" data-star="4" class="star-picker-btn text-coffee-300 hover:text-amber-400 p-1 transition-transform active:scale-125">
+              <i data-lucide="star" class="w-8 h-8 fill-current"></i>
+            </button>
+            <button type="button" data-star="5" class="star-picker-btn text-coffee-300 hover:text-amber-400 p-1 transition-transform active:scale-125">
+              <i data-lucide="star" class="w-8 h-8 fill-current"></i>
+            </button>
+            <span id="starScoreDisplay" class="ml-2 text-sm font-bold text-amber-600 dark:text-amber-400">0 / 5</span>
+          </div>
+          <p id="starError" class="text-xs text-red-500 font-medium mt-1 hidden">Please select a star rating between 1 and 5.</p>
+        </div>
+
+        <!-- Written Review Text -->
+        <div>
+          <label class="block text-xs font-semibold text-coffee-700 dark:text-coffee-300 mb-1.5" for="reviewText">
+            Review Comments (Min 10 characters) <span class="text-red-500">*</span>
+          </label>
+          <textarea id="reviewText" rows="3" placeholder="Describe the aroma, mouthfeel, temperature, or flavor notes..." class="w-full px-4 py-2.5 rounded-xl border border-coffee-200 dark:border-coffee-700 bg-coffee-50/30 dark:bg-coffee-950/40 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 dark:text-white custom-scrollbar"></textarea>
+          <div class="flex justify-between items-center mt-1">
+            <p id="reviewError" class="text-xs text-red-500 font-medium hidden"></p>
+            <span id="reviewCharCount" class="text-xs text-coffee-400 ml-auto">0 / 10 chars min</span>
+          </div>
+        </div>
+
+        <!-- Modal Submit Controls -->
+        <div class="flex justify-end gap-3 pt-3 border-t border-coffee-100 dark:border-coffee-800">
+          <button type="button" id="cancelFormBtn" class="px-4 py-2.5 rounded-xl border border-coffee-200 dark:border-coffee-700 text-xs font-semibold text-coffee-600 dark:text-coffee-400 hover:bg-coffee-100 dark:hover:bg-coffee-800">
+            Cancel
+          </button>
+          <button type="submit" id="submitRatingBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-coffee-700 to-coffee-900 hover:from-coffee-800 hover:to-coffee-950 text-white text-xs font-semibold shadow-lg shadow-coffee-900/20 flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i> Validate & Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO AUDIT INSPECTOR MODAL -->
+  <div id="auditModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-coffee-950/60 glass-effect">
+    <div class="bg-white dark:bg-coffee-900 w-full max-w-4xl max-h-[90vh] rounded-3xl border border-coffee-200 dark:border-coffee-800 shadow-2xl flex flex-col overflow-hidden">
+      
+      <!-- Audit Header -->
+      <div class="p-6 border-b border-coffee-100 dark:border-coffee-800 flex items-center justify-between bg-gradient-to-r from-coffee-900 to-coffee-950 text-white">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-serif font-bold">Portfolio Rating Validation & Analytics Inspector</h3>
+            <p class="text-xs text-coffee-300">Live system audit logs, rating distribution formulas, and verification metrics.</p>
+          </div>
+        </div>
+        <button id="closeAuditBtn" class="p-2 text-coffee-400 hover:text-white rounded-xl hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Audit Body Scrollable -->
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-6">
+
+        <!-- Validation Summary Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Passed Validations</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+            </div>
+            <p class="text-2xl font-bold text-emerald-700 dark:text-emerald-400 mt-2" id="auditPassedCount">0</p>
+            <p class="text-xs text-emerald-600 dark:text-emerald-500 mt-1">100% compliant submissions</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">Upvote/Downvote Ratio</span>
+              <i data-lucide="thumbs-up" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <p class="text-2xl font-bold text-amber-700 dark:text-amber-400 mt-2" id="auditVoteRatio">0%</p>
+            <p class="text-xs text-amber-600 dark:text-amber-500 mt-1" id="auditVoteSubtext">0 Up / 0 Down</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-coffee-100 dark:bg-coffee-800/50 border border-coffee-200 dark:border-coffee-700">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-coffee-800 dark:text-coffee-200">System Formula</span>
+              <i data-lucide="calculator" class="w-4 h-4 text-coffee-600"></i>
+            </div>
+            <p class="text-xs font-mono text-coffee-700 dark:text-coffee-300 mt-2">Avg = ∑(Stars) / N</p>
+            <p class="text-xs text-coffee-500 dark:text-coffee-400 mt-1">Weighted Star Rating Engine</p>
+          </div>
+        </div>
+
+        <!-- Rating Distribution Visualization -->
+        <div class="bg-coffee-50 dark:bg-coffee-950 p-5 rounded-2xl border border-coffee-200 dark:border-coffee-800">
+          <h4 class="text-sm font-bold text-coffee-900 dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4 text-amber-500"></i> Global Star Rating Distribution
+          </h4>
+          <div id="ratingDistributionBars" class="space-y-2">
+            <!-- Dynamic Rating Bars -->
+          </div>
+        </div>
+
+        <!-- Validated Ratings Audit Table Log -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold text-coffee-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-emerald-500"></i> Verified Submission Audit Logs
+            </h4>
+            <span class="text-xs text-coffee-500">Real-time Data Stream</span>
+          </div>
+
+          <div class="border border-coffee-200 dark:border-coffee-800 rounded-2xl overflow-hidden bg-white dark:bg-coffee-900">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-coffee-100/60 dark:bg-coffee-800/60 text-coffee-800 dark:text-coffee-200 font-semibold border-b border-coffee-200 dark:border-coffee-800">
+                    <th class="p-3">Timestamp</th>
+                    <th class="p-3">Coffee Item</th>
+                    <th class="p-3">Reviewer</th>
+                    <th class="p-3">Stars</th>
+                    <th class="p-3">Comments</th>
+                    <th class="p-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="auditLogsTable" class="divide-y divide-coffee-100 dark:divide-coffee-800 text-coffee-700 dark:text-coffee-300 font-medium">
+                  <!-- Dynamic Logs -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Audit Footer -->
+      <div class="p-4 border-t border-coffee-100 dark:border-coffee-800 bg-coffee-50 dark:bg-coffee-950 flex justify-between items-center">
+        <span class="text-xs text-coffee-500 dark:text-coffee-400">BrewScore Validation Engine v1.4 • Portfolio Checked</span>
+        <button id="closeAuditBtn2" class="px-4 py-2 bg-coffee-800 dark:bg-coffee-700 text-white rounded-xl text-xs font-semibold hover:bg-coffee-700">
+          Close Inspector
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS DRAWER MODAL -->
+  <div id="reviewsDrawer" class="fixed inset-0 z-50 hidden flex items-center justify-end bg-coffee-950/60 glass-effect">
+    <div class="bg-white dark:bg-coffee-900 w-full max-w-md h-full shadow-2xl border-l border-coffee-200 dark:border-coffee-800 flex flex-col">
+      <div class="p-5 border-b border-coffee-100 dark:border-coffee-800 flex items-center justify-between bg-coffee-50 dark:bg-coffee-950">
+        <div>
+          <span class="text-xs font-semibold text-coffee-500 uppercase">Community Feedback</span>
+          <h3 id="drawerCoffeeTitle" class="text-lg font-serif font-bold text-coffee-900 dark:text-white">Coffee Reviews</h3>
+        </div>
+        <button id="closeDrawerBtn" class="p-2 text-coffee-400 hover:text-coffee-700 dark:hover:text-white rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="drawerReviewsList" class="p-5 flex-grow overflow-y-auto custom-scrollbar space-y-4">
+        <!-- Dynamic Reviews -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t border-coffee-200 dark:border-coffee-800 bg-white dark:bg-coffee-950 py-6 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-coffee-500 dark:text-coffee-400">
+      <p class="font-medium">Task 3: Coffee Rating Application with Portfolio Rating Inspector & Validation.</p>
+      <p class="mt-1 text-coffee-400 dark:text-coffee-500">Built with HTML5, Tailwind CSS & JavaScript • Fully Self-Contained</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // --- INITIAL DATA STORE ---
+    const INITIAL_COFFEES = [
+      {
+        id: 'c1',
+        name: 'Ethiopian Yirgacheffe',
+        type: 'Pour Over',
+        roast: 'Light',
+        description: 'Delicate floral aroma with distinct bright notes of jasmine, bergamot, and lemon zest.',
+        icon: 'coffee',
+        flavorProfile: ['Fruity', 'Floral', 'Citrus'],
+        upvotes: 42,
+        downvotes: 3,
+        ratings: [5, 5, 4, 5, 4],
+        reviews: [
+          { id: 'r1', name: 'Sophia L.', stars: 5, comment: 'Phenomenal acidity and bright citrus body! Best pour over in town.', date: '2026-12-01' },
+          { id: 'r2', name: 'Marcus Vance', stars: 4, comment: 'Very clean taste. Tea-like texture with lovely floral notes.', date: '2026-12-04' }
+        ]
+      },
+      {
+        id: 'c2',
+        name: 'Velvet Espresso Blend',
+        type: 'Espresso',
+        roast: 'Dark',
+        description: 'Rich, full-bodied espresso with notes of dark chocolate, toasted hazelnut, and caramel crema.',
+        icon: 'flame',
+        flavorProfile: ['Bold', 'Chocolate', 'Nutty'],
+        upvotes: 89,
+        downvotes: 6,
+        ratings: [5, 4, 5, 5, 4, 5],
+        reviews: [
+          { id: 'r3', name: 'Elena Rostova', stars: 5, comment: 'Incredible crema and intense dark chocolate undertones.', date: '2026-12-02' }
+        ]
+      },
+      {
+        id: 'c3',
+        name: 'Classic Oat Cappuccino',
+        type: 'Cappuccino',
+        roast: 'Medium',
+        description: 'Smooth double shot espresso combined with velvety micro-foamed oat milk and cocoa dusting.',
+        icon: 'cup-soda',
+        flavorProfile: ['Creamy', 'Smooth', 'Sweet'],
+        upvotes: 65,
+        downvotes: 2,
+        ratings: [4, 4, 5, 4, 5],
+        reviews: [
+          { id: 'r4', name: 'David Kim', stars: 4, comment: 'Perfect milk temperature and silky froth texture.', date: '2026-12-05' }
+        ]
+      },
+      {
+        id: 'c4',
+        name: 'Nitro Cold Brew',
+        type: 'Cold Brew',
+        roast: 'Medium',
+        description: 'Steeped for 20 hours and infused with pure nitrogen for a cascading creamy head and low acidity.',
+        icon: 'snowflake',
+        flavorProfile: ['Refreshing', 'Bold', 'Velvety'],
+        upvotes: 110,
+        downvotes: 7,
+        ratings: [5, 5, 4, 5, 5, 4],
+        reviews: [
+          { id: 'r5', name: 'Chloe Bennett', stars: 5, comment: 'Super refreshing on warm afternoons! Almost tastes like stout beer.', date: '2026-12-06' }
+        ]
+      },
+      {
+        id: 'c5',
+        name: 'Vanilla Bean Latte',
+        type: 'Latte',
+        roast: 'Medium',
+        description: 'Freshly steamed whole milk with house-made Madagascar vanilla syrup and espresso balance.',
+        icon: 'heart-handshake',
+        flavorProfile: ['Sweet', 'Vanilla', 'Creamy'],
+        upvotes: 38,
+        downvotes: 4,
+        ratings: [4, 3, 4, 5],
+        reviews: [
+          { id: 'r6', name: 'Hannah Wright', stars: 4, comment: 'Not overly sweet! Real vanilla bean specks make a huge difference.', date: '2026-12-03' }
+        ]
+      },
+      {
+        id: 'c6',
+        name: 'Sumatra Mandheling',
+        type: 'French Press',
+        roast: 'Dark',
+        description: 'Earthy and complex with low acidity, herbal notes, and a heavy syrupy texture.',
+        icon: 'mountain',
+        flavorProfile: ['Earthy', 'Spicy', 'Heavy Body'],
+        upvotes: 29,
+        downvotes: 5,
+        ratings: [4, 4, 3, 5],
+        reviews: [
+          { id: 'r7', name: 'Brian O’Connor', stars: 4, comment: 'Deep, rustic flavor profile. Great morning kickstarter.', date: '2026-12-05' }
+        ]
+      }
+    ];
+
+    // --- APPLICATION STATE ---
+    let coffees = JSON.parse(localStorage.getItem('brewscore_coffees')) || INITIAL_COFFEES;
+    let auditLogs = JSON.parse(localStorage.getItem('brewscore_audit_logs')) || [
+      { id: 'log-1', coffeeName: 'Ethiopian Yirgacheffe', reviewer: 'Sophia L.', stars: 5, comment: 'Phenomenal acidity and bright citrus body!', timestamp: '2026-12-01 10:14', status: 'VALIDATED' },
+      { id: 'log-2', coffeeName: 'Velvet Espresso Blend', reviewer: 'Elena Rostova', stars: 5, comment: 'Incredible crema and intense dark chocolate undertones.', timestamp: '2026-12-02 14:22', status: 'VALIDATED' }
+    ];
+
+    let currentRoastFilter = 'all';
+    let currentSort = 'highest';
+    let searchQuery = '';
+    let selectedStarRating = 0;
+
+    // Save to LocalStorage
+    function saveData() {
+      localStorage.setItem('brewscore_coffees', JSON.stringify(coffees));
+      localStorage.setItem('brewscore_audit_logs', JSON.stringify(auditLogs));
+    }
+
+    // --- HELPER CALCULATIONS ---
+    function calculateAvgRating(ratings) {
+      if (!ratings || ratings.length === 0) return 0;
+      const sum = ratings.reduce((acc, curr) => acc + curr, 0);
+      return (sum / ratings.length).toFixed(1);
+    }
+
+    function calculateTotalVotes(coffee) {
+      return (coffee.upvotes || 0) + (coffee.downvotes || 0) + (coffee.ratings ? coffee.ratings.length : 0);
+    }
+
+    // --- RENDER MAIN UI ---
+    function renderApp() {
+      updateHeroStats();
+      renderCoffeeGrid();
+      renderAuditLogs();
+      lucide.createIcons();
+    }
+
+    function updateHeroStats() {
+      const totalCoffees = coffees.length;
+      let totalVotes = 0;
+      let sumRatings = 0;
+      let countRatings = 0;
+
+      coffees.forEach(c => {
+        totalVotes += (c.upvotes || 0) + (c.downvotes || 0);
+        c.ratings.forEach(r => {
+          sumRatings += r;
+          countRatings++;
+        });
+      });
+
+      const overallAvg = countRatings > 0 ? (sumRatings / countRatings).toFixed(1) : '0.0';
+
+      document.getElementById('statTotalCoffees').innerText = totalCoffees;
+      document.getElementById('statTotalVotes').innerText = totalVotes + countRatings;
+      document.getElementById('statAvgRating').innerText = overallAvg;
+    }
+
+    function renderCoffeeGrid() {
+      const grid = document.getElementById('coffeeGrid');
+      const emptyState = document.getElementById('emptyState');
+      grid.innerHTML = '';
+
+      // Filter logic
+      let filtered = coffees.filter(coffee => {
+        const matchesRoast = currentRoastFilter === 'all' || coffee.roast.toLowerCase() === currentRoastFilter.toLowerCase();
+        const matchesSearch = coffee.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              coffee.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              coffee.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesRoast && matchesSearch;
+      });
+
+      // Sort logic
+      filtered.sort((a, b) => {
+        if (currentSort === 'highest') {
+          return calculateAvgRating(b.ratings) - calculateAvgRating(a.ratings);
+        } else if (currentSort === 'popular') {
+          return calculateTotalVotes(b) - calculateTotalVotes(a);
+        } else if (currentSort === 'alphabetical') {
+          return a.name.localeCompare(b.name);
+        } else if (currentSort === 'reviews') {
+          return (b.reviews ? b.reviews.length : 0) - (a.reviews ? a.reviews.length : 0);
+        }
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        grid.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+      }
+
+      filtered.forEach(coffee => {
+        const avg = calculateAvgRating(coffee.ratings);
+        const card = document.createElement('div');
+        card.className = "bg-white dark:bg-coffee-900 rounded-3xl p-6 border border-coffee-200 dark:border-coffee-800 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group";
+
+        // Flavor tags HTML
+        const tagsHtml = coffee.flavorProfile.map(tag => 
+          `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-coffee-100 dark:bg-coffee-800/80 text-coffee-800 dark:text-coffee-200 border border-coffee-200/60 dark:border-coffee-700/60">${tag}</span>`
+        ).join('');
+
+        card.innerHTML = `
+          <div>
+            <!-- Header: Type Badge & Star Rating -->
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                <i data-lucide="${coffee.icon || 'coffee'}" class="w-3.5 h-3.5"></i> ${coffee.type} • ${coffee.roast} Roast
+              </span>
+              <div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-xl border border-amber-200/60 dark:border-amber-800/40">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                <span class="text-sm font-bold text-coffee-900 dark:text-white">${avg}</span>
+                <span class="text-xs text-coffee-400">(${coffee.ratings.length})</span>
+              </div>
+            </div>
+
+            <!-- Title & Description -->
+            <h3 class="text-xl font-serif font-bold text-coffee-950 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">${coffee.name}</h3>
+            <p class="text-xs text-coffee-600 dark:text-coffee-300 mt-2 line-clamp-3 leading-relaxed">${coffee.description}</p>
+
+            <!-- Flavor Profile Tags -->
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              ${tagsHtml}
+            </div>
+          </div>
+
+          <!-- Card Actions / Rating Interactive Area -->
+          <div class="mt-6 pt-4 border-t border-coffee-100 dark:border-coffee-800/80 space-y-3">
+            
+            <!-- Quick Upvote / Downvote Buttons -->
+            <div class="flex items-center justify-between bg-coffee-50 dark:bg-coffee-950/60 p-2 rounded-2xl border border-coffee-200/80 dark:border-coffee-800/80">
+              <span class="text-xs font-medium text-coffee-500 dark:text-coffee-400 ml-2">Quick Vote:</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="handleQuickVote('${coffee.id}', 'up')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-coffee-800 text-emerald-600 dark:text-emerald-400 border border-coffee-200 dark:border-coffee-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-bold transition-all active:scale-95">
+                  <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> ${coffee.upvotes || 0}
+                </button>
+                <button onclick="handleQuickVote('${coffee.id}', 'down')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-coffee-800 text-rose-600 dark:text-rose-400 border border-coffee-200 dark:border-coffee-700 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-bold transition-all active:scale-95">
+                  <i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i> ${coffee.downvotes || 0}
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Add Review & View Reviews -->
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openRatingModal('${coffee.id}')" class="w-full py-2.5 px-3 rounded-xl bg-coffee-800 hover:bg-coffee-900 dark:bg-coffee-700 dark:hover:bg-coffee-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+                <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i> Rate & Review
+              </button>
+              <button onclick="openReviewsDrawer('${coffee.id}')" class="w-full py-2.5 px-3 rounded-xl border border-coffee-200 dark:border-coffee-700 hover:bg-coffee-100 dark:hover:bg-coffee-800 text-coffee-800 dark:text-coffee-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Reviews (${coffee.reviews ? coffee.reviews.length : 0})
+              </button>
+            </div>
+
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // --- QUICK UPVOTE / DOWNVOTE HANDLER ---
+    function handleQuickVote(id, type) {
+      const coffee = coffees.find(c => c.id === id);
+      if (!coffee) return;
+
+      if (type === 'up') {
+        coffee.upvotes = (coffee.upvotes || 0) + 1;
+        showToast(`Upvoted "${coffee.name}"!`, 'success');
+      } else {
+        coffee.downvotes = (coffee.downvotes || 0) + 1;
+        showToast(`Downvoted "${coffee.name}"`, 'info');
+      }
+
+      saveData();
+      renderApp();
+    }
+
+    // --- RATING MODAL & PORTFOLIO VALIDATION LOGIC ---
+    function openRatingModal(coffeeId) {
+      const coffee = coffees.find(c => c.id === coffeeId);
+      if (!coffee) return;
+
+      document.getElementById('modalCoffeeId').value = coffee.id;
+      document.getElementById('modalCoffeeTitle').innerText = coffee.name;
+      
+      // Reset Form State
+      document.getElementById('reviewerName').value = '';
+      document.getElementById('reviewText').value = '';
+      selectedStarRating = 0;
+      updateStarPickerUI(0);
+      clearValidationErrors();
+
+      // Open Modal
+      document.getElementById('ratingModal').classList.remove('hidden');
+    }
+
+    function closeRatingModal() {
+      document.getElementById('ratingModal').classList.add('hidden');
+    }
+
+    // Star Selection Interactive Picker
+    function updateStarPickerUI(rating) {
+      selectedStarRating = rating;
+      const buttons = document.querySelectorAll('.star-picker-btn');
+      buttons.forEach((btn, idx) => {
+        const starNum = idx + 1;
+        if (starNum <= rating) {
+          btn.classList.remove('text-coffee-300');
+          btn.classList.add('text-amber-400');
+        } else {
+          btn.classList.remove('text-amber-400');
+          btn.classList.add('text-coffee-300');
+        }
+      });
+
+      document.getElementById('starScoreDisplay').innerText = rating > 0 ? `${rating} / 5 Stars` : '0 / 5';
+      validateFormLive();
+    }
+
+    // Portfolio Check - Realtime Validation Logic
+    function validateFormLive() {
+      const name = document.getElementById('reviewerName').value.trim();
+      const review = document.getElementById('reviewText').value.trim();
+      const nameError = document.getElementById('nameError');
+      const starError = document.getElementById('starError');
+      const reviewError = document.getElementById('reviewError');
+      const charCount = document.getElementById('reviewCharCount');
+      const summaryBadge = document.getElementById('validationSummary');
+      const summaryTitle = document.getElementById('validationSummaryTitle');
+      const summaryText = document.getElementById('validationSummaryText');
+      const summaryIcon = document.getElementById('validationSummaryIcon');
+
+      let isValid = true;
+
+      // Update char counter
+      charCount.innerText = `${review.length} / 10 chars min`;
+
+      // Validate Name
+      if (name.length < 2) {
+        nameError.innerText = 'Name must be at least 2 characters.';
+        nameError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        nameError.classList.add('hidden');
+      }
+
+      // Validate Star Rating (1 to 5)
+      if (selectedStarRating < 1 || selectedStarRating > 5) {
+        starError.innerText = 'Please select a star rating between 1 and 5.';
+        starError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        starError.classList.add('hidden');
+      }
+
+      // Validate Review Comments
+      if (review.length < 10) {
+        reviewError.innerText = 'Review must be non-empty and at least 10 characters long.';
+        reviewError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        reviewError.classList.add('hidden');
+      }
+
+      // Update Live Validation Status Card
+      if (isValid) {
+        summaryBadge.className = "p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-3 transition-all";
+        summaryTitle.className = "text-xs font-bold text-emerald-800 dark:text-emerald-300";
+        summaryTitle.innerText = "Validation Check: PASSED";
+        summaryText.className = "text-xs text-emerald-700 dark:text-emerald-400 mt-0.5";
+        summaryText.innerText = "All constraints satisfied (Name, 1-5 Star range, & review length). Ready to submit!";
+        summaryIcon.setAttribute('data-lucide', 'shield-check');
+        summaryIcon.className = "w-5 h-5 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0";
+      } else {
+        summaryBadge.className = "p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 transition-all";
+        summaryTitle.className = "text-xs font-bold text-amber-800 dark:text-amber-300";
+        summaryTitle.innerText = "Portfolio Check: Input Errors Detected";
+        summaryText.className = "text-xs text-amber-700 dark:text-amber-400 mt-0.5";
+        summaryText.innerText = "Please resolve inline error messages before submitting your rating.";
+        summaryIcon.setAttribute('data-lucide', 'shield-alert');
+        summaryIcon.className = "w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0";
+      }
+      lucide.createIcons();
+
+      return isValid;
+    }
+
+    function clearValidationErrors() {
+      document.getElementById('nameError').classList.add('hidden');
+      document.getElementById('starError').classList.add('hidden');
+      document.getElementById('reviewError').classList.add('hidden');
+      validateFormLive();
+    }
+
+    // Submit Validated Form
+    document.getElementById('ratingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const isValid = validateFormLive();
+      if (!isValid) {
+        showToast('Rating validation failed! Fix highlighted errors.', 'error');
+        return;
+      }
+
+      const coffeeId = document.getElementById('modalCoffeeId').value;
+      const reviewerName = document.getElementById('reviewerName').value.trim();
+      const reviewText = document.getElementById('reviewText').value.trim();
+      const coffee = coffees.find(c => c.id === coffeeId);
+
+      if (!coffee) return;
+
+      // Append Star Rating & Review
+      coffee.ratings.push(selectedStarRating);
+      if (!coffee.reviews) coffee.reviews = [];
+      
+      const newReview = {
+        id: 'r-' + Date.now(),
+        name: reviewerName,
+        stars: selectedStarRating,
+        comment: reviewText,
+        date: new Date().toISOString().split('T')[0]
+      };
+      coffee.reviews.unshift(newReview);
+
+      // Log into Audit System
+      const newAuditLog = {
+        id: 'log-' + Date.now(),
+        coffeeName: coffee.name,
+        reviewer: reviewerName,
+        stars: selectedStarRating,
+        comment: reviewText,
+        timestamp: new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }),
+        status: 'VALIDATED'
+      };
+      auditLogs.unshift(newAuditLog);
+
+      saveData();
+      renderApp();
+      closeRatingModal();
+      showToast(`Validated rating & review submitted for "${coffee.name}"!`, 'success');
+    });
+
+    // --- REVIEWS DRAWER ---
+    function openReviewsDrawer(coffeeId) {
+      const coffee = coffees.find(c => c.id === coffeeId);
+      if (!coffee) return;
+
+      document.getElementById('drawerCoffeeTitle').innerText = coffee.name;
+      const drawerList = document.getElementById('drawerReviewsList');
+      drawerList.innerHTML = '';
+
+      if (!coffee.reviews || coffee.reviews.length === 0) {
+        drawerList.innerHTML = `
+          <div class="text-center py-10 text-coffee-400">
+            <i data-lucide="message-square" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
+            <p class="text-xs font-semibold">No reviews yet for this coffee.</p>
+            <p class="text-xs text-coffee-500 mt-1">Be the first to submit a validated review!</p>
+          </div>
+        `;
+      } else {
+        coffee.reviews.forEach(rev => {
+          const revCard = document.createElement('div');
+          revCard.className = "p-4 rounded-2xl bg-coffee-50 dark:bg-coffee-950 border border-coffee-200 dark:border-coffee-800 space-y-2";
+          
+          let starsHtml = '';
+          for (let i = 1; i <= 5; i++) {
+            starsHtml += `<i data-lucide="star" class="w-3.5 h-3.5 ${i <= rev.stars ? 'text-amber-400 fill-amber-400' : 'text-coffee-300'}"></i>`;
+          }
+
+          revCard.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-coffee-900 dark:text-white">${rev.name}</span>
+              <span class="text-xs text-coffee-400">${rev.date}</span>
+            </div>
+            <div class="flex items-center gap-1">${starsHtml}</div>
+            <p class="text-xs text-coffee-700 dark:text-coffee-300 leading-relaxed">${rev.comment}</p>
+          `;
+          drawerList.appendChild(revCard);
+        });
+      }
+
+      lucide.createIcons();
+      document.getElementById('reviewsDrawer').classList.remove('hidden');
+    }
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+      document.getElementById('reviewsDrawer').classList.add('hidden');
+    });
+
+    // --- PORTFOLIO AUDIT MODAL & ANALYTICS ---
+    function renderAuditLogs() {
+      // 1. Audit Table Logs
+      const tbody = document.getElementById('auditLogsTable');
+      tbody.innerHTML = '';
+
+      document.getElementById('auditPassedCount').innerText = auditLogs.length;
+
+      auditLogs.forEach(log => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-coffee-50 dark:hover:bg-coffee-800/40 transition-colors";
+        tr.innerHTML = `
+          <td class="p-3 text-coffee-400 whitespace-nowrap">${log.timestamp}</td>
+          <td class="p-3 font-bold text-coffee-900 dark:text-white">${log.coffeeName}</td>
+          <td class="p-3">${log.reviewer}</td>
+          <td class="p-3"><span class="font-bold text-amber-600 dark:text-amber-400">${log.stars}★</span></td>
+          <td class="p-3 max-w-xs truncate">${log.comment}</td>
+          <td class="p-3 text-right">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/30">
+              ${log.status}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // 2. Upvote/Downvote Ratio Stats
+      let totalUp = 0;
+      let totalDown = 0;
+      coffees.forEach(c => {
+        totalUp += (c.upvotes || 0);
+        totalDown += (c.downvotes || 0);
+      });
+
+      const grandTotalVotes = totalUp + totalDown;
+      const ratio = grandTotalVotes > 0 ? Math.round((totalUp / grandTotalVotes) * 100) : 0;
+      document.getElementById('auditVoteRatio').innerText = `${ratio}%`;
+      document.getElementById('auditVoteSubtext').innerText = `${totalUp} Upvotes / ${totalDown} Downvotes`;
+
+      // 3. Distribution Bars
+      const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      let totalStarCount = 0;
+
+      coffees.forEach(c => {
+        c.ratings.forEach(star => {
+          if (distribution[star] !== undefined) {
+            distribution[star]++;
+            totalStarCount++;
+          }
+        });
+      });
+
+      const distContainer = document.getElementById('ratingDistributionBars');
+      distContainer.innerHTML = '';
+
+      [5, 4, 3, 2, 1].forEach(star => {
+        const count = distribution[star];
+        const percentage = totalStarCount > 0 ? Math.round((count / totalStarCount) * 100) : 0;
+
+        const row = document.createElement('div');
+        row.className = "flex items-center gap-3 text-xs";
+        row.innerHTML = `
+          <span class="w-12 font-bold text-coffee-700 dark:text-coffee-300 flex items-center gap-1">${star} <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i></span>
+          <div class="flex-grow bg-coffee-200 dark:bg-coffee-800 h-2.5 rounded-full overflow-hidden">
+            <div class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: ${percentage}%"></div>
+          </div>
+          <span class="w-16 text-right font-medium text-coffee-500 dark:text-coffee-400">${count} (${percentage}%)</span>
+        `;
+        distContainer.appendChild(row);
+      });
+    }
+
+    // Modal Control Events
+    document.getElementById('openAuditBtn').addEventListener('click', () => {
+      renderAuditLogs();
+      lucide.createIcons();
+      document.getElementById('auditModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeAuditBtn').addEventListener('click', () => document.getElementById('auditModal').classList.add('hidden'));
+    document.getElementById('closeAuditBtn2').addEventListener('click', () => document.getElementById('auditModal').classList.add('hidden'));
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeRatingModal);
+    document.getElementById('cancelFormBtn').addEventListener('click', closeRatingModal);
+
+    // Star Picker Event Binding
+    document.querySelectorAll('.star-picker-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const starVal = parseInt(btn.getAttribute('data-star'));
+        updateStarPickerUI(starVal);
+      });
+    });
+
+    // Realtime Form Input Listeners
+    document.getElementById('reviewerName').addEventListener('input', validateFormLive);
+    document.getElementById('reviewText').addEventListener('input', validateFormLive);
+
+    // --- FILTER & SEARCH EVENT LISTENERS ---
+    document.querySelectorAll('.roast-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.roast-btn').forEach(b => {
+          b.className = "roast-btn px-3 py-1.5 rounded-lg transition-all text-coffee-600 dark:text-coffee-400 hover:text-coffee-900 dark:hover:text-white";
+        });
+        btn.className = "roast-btn px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-coffee-800 text-coffee-900 dark:text-white shadow-sm font-bold";
+        
+        currentRoastFilter = btn.getAttribute('data-roast');
+        renderCoffeeGrid();
+        lucide.createIcons();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCoffeeGrid();
+      lucide.createIcons();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderCoffeeGrid();
+      lucide.createIcons();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      currentRoastFilter = 'all';
+      searchQuery = '';
+      currentSort = 'highest';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'highest';
+      
+      document.querySelectorAll('.roast-btn').forEach(b => {
+        if (b.getAttribute('data-roast') === 'all') {
+          b.className = "roast-btn px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-coffee-800 text-coffee-900 dark:text-white shadow-sm font-bold";
+        } else {
+          b.className = "roast-btn px-3 py-1.5 rounded-lg transition-all text-coffee-600 dark:text-coffee-400 hover:text-coffee-900 dark:hover:text-white";
+        }
+      });
+      renderCoffeeGrid();
+      lucide.createIcons();
+    });
+
+    // --- DARK / LIGHT THEME TOGGLE ---
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // --- TOAST NOTIFICATIONS ---
+    function showToast(message, type = 'success') {
+      const toastContainer = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      
+      const bgColor = type === 'success' ? 'bg-emerald-800 text-white' : type === 'error' ? 'bg-rose-800 text-white' : 'bg-coffee-800 text-white';
+      const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'alert-triangle' : 'info';
+
+      toast.className = `px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-semibold pointer-events-auto transition-all transform translate-y-4 opacity-0 ${bgColor}`;
+      toast.innerHTML = `
+        <i data-lucide="${icon}" class="w-4 h-4"></i>
+        <span>${message}</span>
+      `;
+
+      toastContainer.appendChild(toast);
+      lucide.createIcons();
+
+      // Trigger Animation
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+
+      // Remove after 3 seconds
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // --- INITIAL APP LAUNCH ---
+    window.onload = function() {
+      renderApp();
+    };
+  </script>
+</body>
+</html>
